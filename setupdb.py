@@ -22,7 +22,7 @@ cursor.execute(
     ["Steelseries Nova Pro Wireless", 1200, 10],
 )
 cursor.execute(
-    "INSERT INTO poducts (name,price,quantity) VALUES (?,?,?)",
+    "INSERT INTO products (name,price,quantity) VALUES (?,?,?)",
     ['Samsung Odyssey G9 57"', 7600, 2],
 )
 cursor.execute(
