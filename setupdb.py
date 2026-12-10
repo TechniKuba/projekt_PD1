@@ -2,6 +2,8 @@ import sqlite3
 
 con = sqlite3.connect("shop.db")
 cursor = con.cursor()
+cursor.execute("DROP TABLE IF EXISTS accounts")
+cursor.execute("DROP TABLE IF EXISTS users")
 
 cursor.execute("DROP TABLE IF EXISTS products")
 cursor.execute("""CREATE TABLE products
@@ -11,6 +13,25 @@ cursor.execute("""CREATE TABLE products
                       price    DECIMAL(10, 2) NOT NULL,
                       quantity INTEGER        NOT NULL
                   )""")
+
+
+cursor.execute(""" CREATE TABLE users (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    name VARCHAR(50) NOT NULL,
+                    surname VARCHAR(30) NOT NULL,
+                    email VARCHAR(50) NOT NULL
+)""")
+
+cursor.execute("""
+CREATE TABLE accounts (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        login VARCHAR(20) UNIQUE NOT NULL,
+        password TEXT NOT NULL,
+        user_id INTEGER NOT NULL,
+        FOREIGN KEY (user_id) REFERENCES users (id)
+)
+
+""")
 
 
 cursor.execute(
