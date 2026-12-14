@@ -9,45 +9,41 @@ cursor.execute("DROP TABLE IF EXISTS accounts")
 cursor.execute("DROP TABLE IF EXISTS users")
 cursor.execute("DROP TABLE IF EXISTS products")
 
-cursor.execute("""CREATE TABLE products
-                  (
-                      id       INTEGER PRIMARY KEY AUTOINCREMENT,
-                      name     VARCHAR(50)    NOT NULL,
-                      price    DECIMAL(10, 2) NOT NULL,
-                      quantity INTEGER        NOT NULL
-                  )""")
+cursor.execute("""CREATE TABLE products(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name VARCHAR(50) NOT NULL,
+            price DECIMAL(10, 2) NOT NULL,
+            quantity INTEGER NOT NULL
+)""")
 
 
-cursor.execute(""" CREATE TABLE users (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    name VARCHAR(50) NOT NULL,
-                    surname VARCHAR(30) NOT NULL,
-                    email VARCHAR(50) NOT NULL
+cursor.execute(""" 
+            CREATE TABLE users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name VARCHAR(50) NOT NULL,
+            surname VARCHAR(30) NOT NULL,
+            email VARCHAR(50) NOT NULL
 )""")
 
 cursor.execute("""
-CREATE TABLE accounts (
+        CREATE TABLE accounts (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         login VARCHAR(20) UNIQUE NOT NULL,
         password TEXT NOT NULL,
         user_id INTEGER NOT NULL,
         FOREIGN KEY (user_id) REFERENCES users (id)
-)
-
-""")
+)""")
 
 cursor.execute("""
-                CREATE TABLE cart(
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                user_id INTEGER NOT NULL,
-                product_id INTEGER NOT NULL,
-                quantity INTEGER NOT NULL,
-                FOREIGN KEY (user_id) REFERENCES users(id),
-                FOREIGN KEY (product_id) REFERENCES products(id)
+        CREATE TABLE cart(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL,
+        product_id INTEGER NOT NULL,
+        quantity INTEGER NOT NULL,
+        FOREIGN KEY (user_id) REFERENCES users(id),
+        FOREIGN KEY (product_id) REFERENCES products(id)
                 
-                )
-
-""")
+)""")
 
 cursor.execute("""CREATE TABLE orders (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
