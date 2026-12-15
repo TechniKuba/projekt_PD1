@@ -3,7 +3,7 @@ from functions import *
 con = connect()  # laczy z baza shop.db
 
 is_finished = False
-while is_finished == False:  # glowne menu, dziala dopoki nie wybierzesz wyjscia
+while is_finished == False:  # glowne menu dziala dopoki nie wybierzesz wyjscia
     print("\n--- SKLEP ---")
     print("1. Zaloguj się")
     print("2. Rejestracja")
@@ -19,10 +19,13 @@ while is_finished == False:  # glowne menu, dziala dopoki nie wybierzesz wyjscia
             is_logged = True
             while is_logged == True:  # menu po zalogowaniu
                 print("\n1. Pokaż produkty")
-                print("2. Dodaj do koszyka")
-                print("3. Pokaż koszyk")
-                print("4. Usuń z koszyka")
-                print("0. Wyloguj")
+                print("\n2. Dodaj do koszyka")
+                print("\n3. Pokaż koszyk")
+                print("\n4. Usuń z koszyka")
+                print("\n5. Kup")
+                print("\n6. Historia zakupów")
+                print("\n7. Edytuj cenę produktu")
+                print("\n0. Wyloguj")
                 choice = input("Wybór: ")
 
                 if choice == "1":
@@ -33,6 +36,8 @@ while is_finished == False:  # glowne menu, dziala dopoki nie wybierzesz wyjscia
                     show_cart(con, user_id)
                 elif choice == "4":
                     remove_from_cart(con, user_id)
+                elif choice == "5":
+                    buy(con, user_id)
                 elif choice == "0":
                     is_logged = False  # wraca do glownego menu
                 else:

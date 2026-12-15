@@ -104,25 +104,26 @@ def get_cart_items(con, user_id):
 
 def put_in_cart(con, user_id):
     show_products(con)
-    product_id = input(
-        "Numer produktu: "
-    )  # input zawsze zwraca tekst nawet jak wpisze sie liczbe
+    product_id = input("Numer produktu: ")
     quantity = input("Ile sztuk: ")
 
-    if (
-        product_id.isdigit() == False or quantity.isdigit() == False
-    ):  # sprawdza czy wpisano same cyfry
+    if product_id.isdigit() == False or quantity.isdigit() == False:
         print("Wpisz liczby")
-        return  # konczy funkcje od razu
-    product_id = int(product_id)  # zamienia tekst na liczbe
+        return
+    product_id = int(product_id)
     quantity = int(quantity)
-
-    product = get_product(con, product_id)
 
     product = get_product(con, product_id)
     if product == None:
         print("Nie ma takiego produktu")
         return
+
+    cart_items = get_cart_items(con, user_id)
+    for cart_item in cart_items:
+        if cart_item[0] == product_id:
+            print("Ten produkt już jest w koszyku, usuń go i dodaj ponownie")
+            return
+
     if quantity == 0 or quantity > product[2]:
         print("Zła ilość lub za mało w magazynie")
         return
@@ -213,3 +214,52 @@ def login_user(con):
         print("Zły login lub hasło")
         return None
     return user_id
+
+
+def update_quantity(con, product_id, new_quantity):
+    cursor = con.cursor()  # cursor do polecen
+    cursor.execute(
+        "UPDATE products SET quantity = ? WHERE id = ?", [new_quantity, product_id]
+    )  # UPDATE zmienia istniejacy wiersz: nowy stan magazynu
+    con.commit()  # zapisuje zmiane
+
+
+def clear_cart(con, user_id):
+    cursor = con.cursor()
+    cursor.execute(
+        "DELETE FROM cart WHERE user_id = ?", [user_id]
+    )  # usuwa caly koszyk tego usera
+    con.commit()
+
+
+def buy(con, user_id):
+    items = get_cart_items(
+        con, user_id
+    )  # produkty z koszyka sprawdza czy jest co kupowac
+    if len(items) == 0:
+        print("Koszyk jest pusty")
+        return
+    total = 0  # suma zamowienia
+    for item in items:  # sprawdzenie magazynu i liczenie sumy
+        product = get_product(con, item[0])  # dostaje nazwe cene i stan magazynu
+        if (
+            item[1] > product[2]
+        ):  # item 1 ile w magazynie a product 2 ile mamy w koszyku
+            print("Za mało w magazynie:", product[0])
+            return
+        total = total + product[1] * item[1]  # total = 0
+
+    order_id = add_order(
+        con, user_id, "", total
+    )  # tworzy zamowienie pusty tekst w kolumnie date,  dostaje id (lastrowid)
+    for item in items:
+        product = get_product(con, item[0])
+        add_order_item(
+            con, order_id, item[0], item[1], product[1]
+        )  # pozycja zamowienia z kluczem obcym order_id
+        new_quantity = (
+            product[2] - item[1]
+        )  # magazyn minus kupiona ilosc  2 bo pod 2 jest quantity
+        update_quantity(con, item[0], new_quantity)  # zapisuje nowy stan magazynu
+    clear_cart(con, user_id)  # po zakupie koszyk jest pusty
+    print("Kupiono! Suma:", total, "zł")
