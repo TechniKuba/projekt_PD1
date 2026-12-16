@@ -3,7 +3,9 @@ import sqlite3
 
 def connect():
     con = sqlite3.connect("shop.db")
-    con.execute("PRAGMA foreign_keys = ON")  # pilnowanie kluczy obcych
+    con.execute(
+        "PRAGMA foreign_keys = ON"
+    )  # pilnowanie kluczy obcych aby np w koszyku nie dac prooduktu 999
     return con  # oddaje polaczenie reszcie programu
 
 
@@ -15,7 +17,7 @@ def add_user(con, name, surname, email):
     con.commit()  # zapisuje zmiany w bazie na stale
     return (
         cursor.lastrowid
-    )  # id nowego usera, potrzebne w register jako user_id dla add_account (klucz obcy)
+    )  # lastrowid daje numer id, który baza właśnie nadała nowo dodanemu wierszowi.
 
 
 def add_account(con, login, password, user_id):

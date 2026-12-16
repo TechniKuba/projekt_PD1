@@ -3,7 +3,8 @@ from functions import *
 con = connect()  # laczy z baza shop.db
 
 is_finished = False
-while is_finished == False:  # glowne menu dziala dopoki nie wybierzesz wyjscia
+while is_finished == False:
+    print("\n" + "-" * 30)  # glowne menu dziala dopoki nie wybierzesz wyjscia
     print("\n--- SKLEP ---")
     print("1. Zaloguj się")
     print("2. Rejestracja")
